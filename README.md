@@ -13,9 +13,10 @@
   <a href="#citation">Citation</a>
 </p>
 
-<p align="center"><a href="assets/graphical-abstract.png"><img src="assets/graphical-abstract.png" width="100%" alt="Figure 1. Graphical abstract: scene memory aligns frames and persistent tracks guide target refinement."></a></p>
+<p align="center"><a href="assets/graphical-abstract.png"><img src="assets/graphical-abstract.png" width="56.6%" alt="Figure 1. Graphical abstract: scene memory aligns frames and persistent tracks guide target refinement."></a><a href="assets/motivation-study.png"><img src="assets/motivation-study.png" width="43.4%" alt="Figure 3. Motivation study: writeback maps and localization IoU for one pedestrian over 16 low-light frames."></a></p>
 
-**Figure 1. Graphical abstract.** Scene memory aligns frames, and persistent tracks guide which targets to refine.
+**Left · Figure 1. Graphical abstract.** Scene memory aligns frames, and persistent tracks guide which targets to refine.<br>
+**Right · Figure 3. Motivation study.** For this pedestrian, localization IoU stays above SDMFusion and the variant without trajectory guidance throughout the 16-frame sequence.
 
 ## Contributions
 
@@ -24,10 +25,6 @@
 | **Causal dual memory** | Motion-aligned scene memory builds a full base frame, while a fixed-capacity trajectory bank carries target identity, geometry, and lifecycle across frames. |
 | **Identity-conditioned refinement** | Selected active tracks use persistent identity to guide the mixing and refinement of current infrared, visible, and scene features within a fixed budget. |
 | **Normalized Track-to-Pixel composition** | Lifecycle gates and spatial masks weight local corrections. Pixel-wise normalization limits their combined effect where targets overlap and preserves the base elsewhere. |
-
-<p align="center"><a href="assets/motivation-study.png"><img src="assets/motivation-study.png" width="100%" alt="Figure 3. Motivation study: writeback maps and localization IoU for one pedestrian over 16 low-light frames."></a></p>
-
-**Figure 3. Motivation study.** For this pedestrian, localization IoU stays above SDMFusion and the variant without trajectory guidance throughout the 16-frame sequence.
 
 ## Full comparison video
 
