@@ -73,16 +73,13 @@ The comparison shows selected clips from **M3SVD**, **HDO** and **VTMOT**, along
 
 ## Citation
 
-[arXiv:2612.01933](https://arxiv.org/abs/2612.01933)
+If you find TrajLite-Fuse useful in your research, please consider citing [our paper](https://arxiv.org/abs/2612.01933).
 
 ```bibtex
-@misc{fang2026trajlitefuse,
-  title         = {Keeping Targets on Track: Evidence-Grounded Lightweight Infrared-Visible Video Fusion},
-  author        = {Fang, Chusheng and Li, Xilai and Liu, Hang and Tan, Haishu and Li, Huafeng and Li, Xiaosong},
-  year          = {2026},
-  eprint        = {2612.01933},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  url           = {https://arxiv.org/abs/2612.01933}
+@article{fang2026trajlitefuse,
+  title={Keeping Targets on Track: Evidence-Grounded Lightweight Infrared-Visible Video Fusion},
+  author={Fang, Chusheng and Li, Xilai and Liu, Hang and Tan, Haishu and Li, Huafeng and Li, Xiaosong},
+  journal={arXiv preprint arXiv:2612.01933},
+  year={2026}
 }
 ```
