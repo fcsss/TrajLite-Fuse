@@ -3,33 +3,37 @@
 <p align="center"><strong>Keeping Targets on Track: Evidence-Grounded Lightweight Infrared–Visible Video Fusion</strong></p>
 
 <p align="center">
-  <a href="#abstract">📄 Abstract</a> ·
+  <a href="https://arxiv.org/abs/2612.01933">📄 Paper</a> ·
+  <a href="#contributions">💡 Contributions</a> ·
   <a href="#full-comparison-video">🎬 Full video</a> ·
   <a href="#model-overview">🧩 Model overview</a> ·
   <a href="weights/full.pt">📦 Pretrained weights</a> ·
   <a href="#quick-start">⚡ Quick start</a> ·
-  <a href="#training">🏋️ Training</a>
+  <a href="#training">🏋️ Training</a> ·
+  <a href="#citation">Citation</a>
 </p>
 
-<p align="center"><a href="assets/graphical-abstract.png"><img src="assets/graphical-abstract.png" width="39.6%" alt="Figure 1. Graphical abstract: scene memory aligns frames and persistent tracks guide target refinement."></a><a href="assets/motivation-study.png"><img src="assets/motivation-study.png" width="30.4%" alt="Figure 3. Motivation study: writeback maps and localization IoU for one pedestrian over 16 low-light frames."></a></p>
+<p align="center"><a href="assets/graphical-abstract.png"><img src="assets/graphical-abstract.png" width="100%" alt="Figure 1. Graphical abstract: scene memory aligns frames and persistent tracks guide target refinement."></a></p>
 
-<p align="center">
-  <strong>Left · Graphical abstract (Fig. 1).</strong> Scene memory aligns frames; persistent tracks guide <em>which target</em> to refine.<br>
-  <strong>Right · Motivation study (Fig. 3).</strong> For this pedestrian, localization IoU stays above SDMFusion and the variant without trajectory guidance throughout the 16-frame sequence.
-</p>
+**Figure 1. Graphical abstract.** Scene memory aligns frames, and persistent tracks guide which targets to refine.
 
-## Abstract
+## Contributions
 
-Infrared–visible video fusion preserves recognizable target cues as objects move through changing illumination and occlusion. Frame-level quality, scene-level temporal consistency, and target continuity describe complementary aspects of fused video. Sustaining target continuity requires a direct connection between persistent identity and current image formation. We propose TrajLite-Fuse, a causal framework that makes persistent target identity an explicit control signal for image formation. A motion-aligned scene branch produces a complete base frame, while a fixed-capacity trajectory bank maintains target geometry, identity, and lifecycle state to organize selective refinement. Active trajectories receive a shared refinement budget and guide the mixing and transformation of current infrared, visible, and base features according to persistent identity. Lifecycle gates assign image updates to active trajectories, while normalized track-to-pixel composition combines local residuals and scales their aggregate contribution in overlapping target regions. The resulting image integrates targeted corrections with complete scene coverage, and compact scene and trajectory states support streaming inference. Experiments on multiple datasets demonstrate improved fusion quality and temporal consistency. Gains in downstream tracking further highlight the value of identity-guided image formation in preserving recognizable target cues across frames.
+| Contribution | What it adds |
+| --- | --- |
+| **Causal dual memory** | Motion-aligned scene memory builds a full base frame, while a fixed-capacity trajectory bank carries target identity, geometry, and lifecycle across frames. |
+| **Identity-conditioned refinement** | Selected active tracks use persistent identity to guide the mixing and refinement of current infrared, visible, and scene features within a fixed budget. |
+| **Normalized Track-to-Pixel composition** | Lifecycle gates and spatial masks weight local corrections. Pixel-wise normalization limits their combined effect where targets overlap and preserves the base elsewhere. |
+
+<p align="center"><a href="assets/motivation-study.png"><img src="assets/motivation-study.png" width="100%" alt="Figure 3. Motivation study: writeback maps and localization IoU for one pedestrian over 16 low-light frames."></a></p>
+
+**Figure 3. Motivation study.** For this pedestrian, localization IoU stays above SDMFusion and the variant without trajectory guidance throughout the 16-frame sequence.
 
 ## Full comparison video
 
-<p align="center"><a href="assets/comparison.mp4"><img src="assets/comparison-full.webp" width="70%" alt="Full 38.5-second comparison: M3SVD street and HDO plaza fusion, followed by VTMOT daytime and nighttime tracking."></a></p>
+<p align="center"><a href="assets/comparison.mp4"><img src="assets/comparison-full.webp" width="100%" alt="Full 38.5-second comparison: M3SVD street and HDO plaza fusion, followed by VTMOT daytime and nighttime tracking."></a></p>
 
-<p align="center">
-  <strong><a href="assets/comparison.mp4">▶ Watch the full comparison (1080p MP4, 38.5 s)</a></strong><br>
-  The first two chapters compare fusion; the last two show downstream tracking.
-</p>
+The first two chapters compare fusion, and the last two show downstream tracking.
 
 | Start | Scene | What to look for |
 | --- | --- | --- |
@@ -40,7 +44,7 @@ Infrared–visible video fusion preserves recognizable target cues as objects mo
 
 ## Model overview
 
-<p align="center"><a href="assets/architecture.png"><img src="assets/architecture.png" width="70%" alt="Figure 2. Model architecture showing the motion-aligned scene branch, persistent trajectory bank and local refinement of current features."></a></p>
+<p align="center"><a href="assets/architecture.png"><img src="assets/architecture.png" width="100%" alt="Figure 2. Model architecture showing the motion-aligned scene branch, persistent trajectory bank and local refinement of current features."></a></p>
 
 <p align="center">
   <strong>Figure 2. Overview of TrajLite-Fuse.</strong> Scene memory generates a complete base frame;<br>
@@ -69,3 +73,19 @@ python train.py --config configs/full.yaml --resume outputs/train/checkpoints/la
 ### Demo footage
 
 The comparison shows selected clips from **M3SVD**, **HDO** and **VTMOT**, alongside MAVFusion, DRFusion, SDMFusion and Temcoco. The dataset terms apply to the source imagery.
+
+## Citation
+
+[arXiv:2612.01933](https://arxiv.org/abs/2612.01933)
+
+```bibtex
+@misc{fang2026trajlitefuse,
+  title         = {Keeping Targets on Track: Evidence-Grounded Lightweight Infrared-Visible Video Fusion},
+  author        = {Fang, Chusheng and Li, Xilai and Liu, Hang and Tan, Haishu and Li, Huafeng and Li, Xiaosong},
+  year          = {2026},
+  eprint        = {2612.01933},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.01933}
+}
+```
